@@ -1,0 +1,18 @@
+{
+  "name": "bili-login-qrcode",
+  "version": "0.1.0",
+  "description": "B站生成登录二维码：利用 B 站 passport 接口生成扫码登录二维码并轮询状态（库 / CLI / 网页演示）",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": { "bili-qr": "dist/cli.js" },
+  "scripts": {
+    "build": "bun build ./src/index.ts --target=bun --outdir=dist && bun build ./src/cli.ts --target=bun --outdir=dist && bun x tsc --declaration --emitDeclarationOnly --outDir dist src/index.ts",
+    "cli": "bun run src/cli.ts",
+    "web": "bun run src/web.ts",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "dependencies": { "qrcode": "^1.5.4" },
+  "devDependencies": { "@types/bun": "^1.4.2", "@types/qrcode": "^1.5.5", "typescript": "^5.6.3" },
+  "license": "MIT"
+}
